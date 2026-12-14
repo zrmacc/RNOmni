@@ -1,3 +1,8 @@
+## Version 1.0.1.5
+
+* Ignore zero-weight endpoints in OmniP and reject invalid weights.
+* Vectorize the Cauchy transformation while retaining the small-p approximation.
+
 ## version 1.0.1
 
 ---
