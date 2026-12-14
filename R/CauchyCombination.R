@@ -77,7 +77,10 @@ OmniP <- function(p, w = NULL) {
   }
   
   # Convert to Cauchy.
-  q <- sapply(p, PtoCauchy)
+  small <- p < 1e-10
+  q <- numeric(length(p))
+  q[small] <- 1 / (p[small] * pi)
+  q[!small] <- tanpi(0.5 - p[!small])
   
   # Mean of Cauchy random variables, which is again Cauchy.
   z <- sum(w * q)
