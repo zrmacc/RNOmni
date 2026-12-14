@@ -53,23 +53,19 @@ CauchyToP <- function(z) {
 #' @export
 
 OmniP <- function(p, w = NULL) {
-  # Check input
+  if (!length(p) || any(!is.finite(p))) stop("Supply finite p-values.")
+  if (is.null(w)) w <- rep(1, length(p))
+  if (length(p) != length(w)) stop("w and p must have the same length.")
+  if (any(!is.finite(w) | w < 0) || max(w) <= 0)
+    stop("Supply finite nonnegative weights with a positive total.")
+  if (any(p < 0 | p > 1)) stop("Cannot have p-values < 0 or > 1.")
+  keep <- w > 0
+  p <- p[keep]
+  w <- w[keep] / max(w)
   m <- min(p)
   M <- max(p)
-  
-  if (is.null(w)) {
-    w <- rep(1, length(p))
-  } else {
-    are_equal <- all.equal(length(p), length(w))
-    if (!are_equal) {
-      stop("w and p must have the same length.")
-    }
-  }
-  
+
   # Cases
-  if ((m < 0) | (M > 1)) {
-    stop("Cannot have p-values < 0 or > 1.")
-  }
   if ((m == 0) & (M == 1)) {
     stop("Cannot have p-values of 0 and 1 simultaneously.")
   }
